@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Liabilities</h1>
+<table>
+  <tr><th>Name</th><th>Start Date</th><th>Principal</th><th>Outstanding</th></tr>
+  {% for liability in liabilities %}
+    <tr><td>{{ liability.name }}</td><td>{{ liability.start_date }}</td><td>{{ liability.principal_amount }}</td><td>{{ liability.outstanding_balance }}</td></tr>
+  {% empty %}
+    <tr><td colspan="4">No liabilities.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

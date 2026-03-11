@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1>Reports Dashboard</h1>
+<div class="grid">
+  <article class="card"><h3>Total Income</h3><p>{{ income_total }}</p></article>
+  <article class="card"><h3>Total Expense</h3><p>{{ expense_total }}</p></article>
+  <article class="card"><h3>Total Transfer</h3><p>{{ transfer_total }}</p></article>
+  <article class="card"><h3>Total Adjustment</h3><p>{{ adjustment_total }}</p></article>
+</div>
+{% endblock %}

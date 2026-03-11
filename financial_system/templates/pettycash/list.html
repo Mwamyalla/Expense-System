@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Petty Cash Requests</h1>
+<table><tr><th>Requester</th><th>Purpose</th><th>Amount</th><th>Status</th></tr>
+{% for item in requests %}<tr><td>{{ item.requested_by.username }}</td><td>{{ item.purpose }}</td><td>{{ item.amount }}</td><td>{{ item.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">No petty cash requests.</td></tr>{% endfor %}
+</table>
+{% endblock %}

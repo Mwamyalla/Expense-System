@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Intelligence Dashboard{% endblock %}
+{% block content %}
+<h1>Phase 5 Intelligence</h1>
+<div class="grid">
+  <article class="card">
+    <h3>Forecasted Next Income</h3>
+    <p>{{ predicted_income }}</p>
+  </article>
+  <article class="card">
+    <h3>Forecasted Next Expense</h3>
+    <p>{{ predicted_expense }}</p>
+  </article>
+  <article class="card">
+    <h3>Data Points Processed</h3>
+    <p>{{ monthly_points }}</p>
+  </article>
+  <article class="card">
+    <h3>Detected Expense Anomalies</h3>
+    <p>{{ anomaly_count }}</p>
+  </article>
+</div>
+
+<h2>Outlier Values</h2>
+<ul>
+  {% for value in expense_outliers %}
+    <li>{{ value }}</li>
+  {% empty %}
+    <li>No outliers found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

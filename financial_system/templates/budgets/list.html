@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Budgets</h1>
+<table><tr><th>Name</th><th>Branch</th><th>Period</th><th>Approved</th></tr>
+{% for budget in budgets %}<tr><td>{{ budget.name }}</td><td>{{ budget.branch.name }}</td><td>{{ budget.period_start }} - {{ budget.period_end }}</td><td>{{ budget.approved }}</td></tr>{% empty %}<tr><td colspan="4">No budgets.</td></tr>{% endfor %}
+</table>
+{% endblock %}

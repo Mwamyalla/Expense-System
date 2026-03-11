@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section>
+  <h1>Finance Dashboard</h1>
+  <p>Role: {{ request.user.role_name }}</p>
+  <div class="grid">
+    <article class="card"><a href="/intelligence/">AI Forecast & Anomalies</a></article>
+    <article class="card"><a href="/transactions/">Transaction Feed</a></article>
+    <article class="card"><a href="/income/">Income Tracker</a></article>
+    <article class="card"><a href="/expenses/">Expense Tracker</a></article>
+    <article class="card"><a href="/reports/">Basic Reports</a></article>
+    <article class="card"><a href="/budgets/">Budget Control</a></article>
+    <article class="card"><a href="/approvals/">Approval Queue</a></article>
+    <article class="card"><a href="/petty-cash/">Petty Cash Desk</a></article>
+    <article class="card"><a href="/receivables/">Receivables Monitor</a></article>
+    <article class="card"><a href="/payables/">Payables Monitor</a></article>
+    <article class="card"><a href="/audits/">Audit Activity</a></article>
+    <article class="card"><a href="/reconciliations/">Reconciliation Sessions</a></article>
+    <article class="card"><a href="/recurring/">Recurring Rules</a></article>
+    <article class="card"><a href="/assets/">Asset Register</a></article>
+    <article class="card"><a href="/liabilities/">Liability Register</a></article>
+  </div>
+</section>
+{% endblock %}

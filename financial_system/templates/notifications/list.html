@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Notifications</h1>
+<ul>
+{% for n in notifications %}<li><strong>{{ n.title }}</strong> - {{ n.message }} ({{ n.created_at }})</li>{% empty %}<li>No notifications.</li>{% endfor %}
+</ul>
+{% endblock %}

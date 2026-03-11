@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Payables</h1>
+<table><tr><th>Vendor</th><th>Amount</th><th>Due Date</th><th>Outstanding</th></tr>
+{% for item in payables %}<tr><td>{{ item.vendor_name }}</td><td>{{ item.amount }}</td><td>{{ item.due_date }}</td><td>{{ item.outstanding_balance }}</td></tr>{% empty %}<tr><td colspan="4">No payables.</td></tr>{% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Receivables</h1>
+<table><tr><th>Customer</th><th>Amount</th><th>Due Date</th><th>Outstanding</th></tr>
+{% for item in receivables %}<tr><td>{{ item.customer_name }}</td><td>{{ item.amount }}</td><td>{{ item.due_date }}</td><td>{{ item.outstanding_balance }}</td></tr>{% empty %}<tr><td colspan="4">No receivables.</td></tr>{% endfor %}
+</table>
+{% endblock %}

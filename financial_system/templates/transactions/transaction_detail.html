@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Transaction Detail{% endblock %}
+{% block content %}
+<h1>Transaction #{{ transaction.id }}</h1>
+<ul>
+  <li>Type: {{ transaction.get_transaction_type_display }}</li>
+  <li>Amount: {{ transaction.amount }}</li>
+  <li>Date: {{ transaction.transaction_date }}</li>
+  <li>Status: {{ transaction.get_status_display }}</li>
+  <li>Account: {{ transaction.account.name }}</li>
+  <li>Category: {{ transaction.category.name }}</li>
+  <li>Description: {{ transaction.description|default:'-' }}</li>
+  <li>Created By: {{ transaction.created_by.username }}</li>
+</ul>
+{% endblock %}

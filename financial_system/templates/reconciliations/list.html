@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Reconciliations</h1>
+<table>
+  <tr><th>Account</th><th>Period</th><th>Book</th><th>Statement</th><th>Status</th></tr>
+  {% for item in sessions %}
+    <tr>
+      <td>{{ item.account.name }}</td>
+      <td>{{ item.statement_start }} - {{ item.statement_end }}</td>
+      <td>{{ item.book_balance }}</td>
+      <td>{{ item.statement_balance }}</td>
+      <td>{{ item.get_status_display }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No reconciliation sessions.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
