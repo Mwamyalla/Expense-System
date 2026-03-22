@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Personal Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-1">Welcome back, {{ user.first_name|default:user.username }}</h2>
+        <p class="text-muted mb-0">Here's an overview of your personal finances today.</p>
+    </div>
+    <div>
+        <div class="dropdown">
+            <button class="btn btn-primary dropdown-toggle rounded-3" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-plus me-1"></i> Quick Add
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="dropdownMenuButton">
+                <li><a class="dropdown-item py-2" href="{% url 'income:income_create' %}"><i class="fa-solid fa-arrow-trend-up text-success me-2"></i> Record Income</a></li>
+                <li><a class="dropdown-item py-2" href="{% url 'expenses:expense_create' %}"><i class="fa-solid fa-arrow-trend-down text-danger me-2"></i> Record Expense</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item py-2" href="{% url 'accounts:account_transfer' %}"><i class="fa-solid fa-money-bill-transfer text-primary me-2"></i> Transfer Money</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4 fade-in" style="animation-delay: 0.1s;">
+    <!-- Total Balance Widget -->
+    <div class="col-xl-4 col-md-6">
+        <div class="card bg-primary text-white border-0 h-100 rounded-4 overflow-hidden position-relative">
+            <div class="position-absolute end-0 top-0 opacity-25 p-3">
+                <i class="fa-solid fa-wallet fa-4x"></i>
+            </div>
+            <div class="card-body p-4 position-relative z-1">
+                <p class="mb-1 fw-medium text-white-50 text-uppercase letter-spacing-1 small">Total Balance</p>
+                <h2 class="display-5 fw-bold mb-3 ls-tight">${{ total_balance|floatformat:2|intcomma }}</h2>
+                <div class="d-flex align-items-center mt-auto">
+                    <a href="{% url 'accounts:account_list' %}" class="text-white text-decoration-none border-bottom border-light pb-1 small fw-medium">View all accounts <i class="fa-solid fa-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Income Widget -->
+    <div class="col-xl-4 col-md-6">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="text-muted mb-1 fw-bold text-uppercase small">Income This Month</p>
+                        <h3 class="mb-0 fw-bold text-dark">$0.00</h3> <!-- Placeholder for aggregations -->
+                    </div>
+                    <div class="icon-square bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-arrow-trend-up fs-5"></i>
+                    </div>
+                </div>
+                <div class="mt-auto">
+                    <span class="badge bg-success bg-opacity-10 text-success rounded-pill"><i class="fa-solid fa-arrow-up me-1"></i> 12%</span>
+                    <span class="text-muted small ms-2">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Expenses Widget -->
+    <div class="col-xl-4 col-md-12">
+        <div class="card border-0 shadow-sm h-100 rounded-4">
+            <div class="card-body p-4 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                        <p class="text-muted mb-1 fw-bold text-uppercase small">Expenses This Month</p>
+                        <h3 class="mb-0 fw-bold text-dark">$0.00</h3> <!-- Placeholder -->
+                    </div>
+                    <div class="icon-square bg-danger bg-opacity-10 text-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-arrow-trend-down fs-5"></i>
+                    </div>
+                </div>
+                <div class="mt-auto">
+                    <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill"><i class="fa-solid fa-arrow-up me-1"></i> 5%</span>
+                    <span class="text-muted small ms-2">vs last month</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 fade-in" style="animation-delay: 0.2s;">
+    <!-- Recent Transactions -->
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">Recent Transactions</h5>
+                <a href="{% url 'transactions:transaction_list' %}" class="btn btn-sm btn-light">View All</a>
+            </div>
+            <div class="card-body p-0 mt-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-muted">
+                            <tr>
+                                <th class="ps-4 border-0">Date</th>
+                                <th class="border-0">Description</th>
+                                <th class="border-0">Category</th>
+                                <th class="border-0 text-end pe-4">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tx in recent_transactions %}
+                            <tr>
+                                <td class="ps-4 text-muted small">{{ tx.date|date:"M d, Y" }}</td>
+                                <td>
+                                    <div class="fw-medium text-dark">{{ tx.description|truncatechars:35|default:"-" }}</div>
+                                    <div class="small text-muted">{{ tx.account.name }}</div>
+                                </td>
+                                <td>
+                                    {% if tx.category %}
+                                        <span class="badge bg-light text-muted border">{{ tx.category.name }}</span>
+                                    {% else %}
+                                        <span class="text-muted small">-</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end pe-4 fw-bold {% if tx.transaction_type in 'income,receivable_payment' %}text-success{% elif tx.transaction_type in 'expense,payable_settlement' %}text-danger{% endif %}">
+                                    {% if tx.transaction_type in 'income,receivable_payment' %}+{% elif tx.transaction_type in 'expense,payable_settlement' %}-{% endif %}${{ tx.amount|floatformat:2|intcomma }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4" class="text-center py-5 text-muted">
+                                    <div class="mb-3"><i class="fa-solid fa-receipt fa-3x opacity-25"></i></div>
+                                    <p class="mb-0">No recent transactions found.</p>
+                                    <a href="{% url 'expenses:expense_create' %}" class="btn btn-sm btn-outline-primary mt-2">Add your first expense</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Budget Overview Mini -->
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 pb-0">
+                <h5 class="mb-0 fw-bold">Budget Health</h5>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-center align-items-center text-center">
+                <!-- Placeholder for budget doughnut chart or progress bars -->
+                <div class="mb-4">
+                    <div class="position-relative d-inline-block">
+                        <svg width="120" height="120" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#f1f5f9" stroke-width="12" />
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="var(--primary-color)" stroke-width="12" stroke-dasharray="339.29" stroke-dashoffset="100" stroke-linecap="round" />
+                        </svg>
+                        <div class="position-absolute top-50 start-50 translate-middle">
+                            <h3 class="fw-bold mb-0">70%</h3>
+                        </div>
+                    </div>
+                </div>
+                <h6 class="fw-bold text-dark mb-1">Monthly Budget OK</h6>
+                <p class="text-muted small mb-4">You have spent 70% of your total allocated budget for this month.</p>
+                <a href="{% url 'budgets:budget_list' %}" class="btn btn-outline-primary w-100 rounded-3">Manage Budgets</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

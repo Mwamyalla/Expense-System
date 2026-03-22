@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-1">Welcome, {{ user.first_name|default:user.username }}</h2>
+        <p class="text-muted mb-0">View your requests and submissions.</p>
+    </div>
+    <div>
+        <a href="{% url 'expenses:expense_create' %}" class="btn btn-primary rounded-3">
+            <i class="fa-solid fa-plus me-1"></i> Submit Expense
+        </a>
+    </div>
+</div>
+
+<div class="row g-4 fade-in" style="animation-delay: 0.1s;">
+    <!-- My Recent Submissions -->
+    <div class="col-lg-12">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-white border-0 pt-4 pb-0 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-bold">My Recent Submissions</h5>
+                <a href="{% url 'transactions:transaction_list' %}" class="btn btn-sm btn-light">View All</a>
+            </div>
+            <div class="card-body p-0 mt-3">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light text-muted">
+                            <tr>
+                                <th class="ps-4 border-0">Date</th>
+                                <th class="border-0">Reference</th>
+                                <th class="border-0">Description</th>
+                                <th class="border-0 text-center">Status</th>
+                                <th class="border-0 text-end pe-4">Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for tx in my_transactions %}
+                            <tr>
+                                <td class="ps-4 text-muted small">{{ tx.date|date:"M d, Y" }}</td>
+                                <td class="fw-medium text-muted small">{{ tx.reference }}</td>
+                                <td>
+                                    <div class="fw-medium text-dark"><a href="{% url 'transactions:transaction_detail' tx.pk %}">{{ tx.description|truncatechars:45|default:"-" }}</a></div>
+                                    <div class="small text-muted">{{ tx.category.name|default:"Uncategorized" }}</div>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge bg-{{ tx.get_status_color }} bg-opacity-10 text-{{ tx.get_status_color }} border border-{{ tx.get_status_color }} border-opacity-25">{{ tx.get_status_display }}</span>
+                                </td>
+                                <td class="text-end pe-4 fw-bold text-dark">
+                                    ${{ tx.amount|floatformat:2|intcomma }}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-5 text-muted">
+                                    <div class="mb-3"><i class="fa-solid fa-file-signature fa-3x opacity-25"></i></div>
+                                    <p class="mb-0">You haven't submitted anything yet.</p>
+                                    <a href="{% url 'expenses:expense_create' %}" class="btn btn-sm btn-outline-primary mt-2">Submit your first expense</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
