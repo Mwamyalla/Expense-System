@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Account Details{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-1">{{ object }}</h2>
+        <p class="text-muted mb-0">Account detail view.</p>
+    </div>
+    <div>
+        <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row fade-in" style="animation-delay: 0.1s;">
+    <div class="col-md-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold">Details</h5>
+                <hr>
+                <div class="row mb-3">
+                    <div class="col-md-3 text-muted fw-bold small text-uppercase">Summary</div>
+                    <div class="col-md-9">{{ object }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

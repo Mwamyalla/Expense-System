@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Transfer Funds{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-1">Transfer Funds</h2>
+        <p class="text-muted mb-0">Move money between internal accounts.</p>
+    </div>
+    <div>
+        <a href="{% url 'accounts:account_list' %}" class="btn btn-outline-secondary rounded-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Accounts
+        </a>
+    </div>
+</div>
+
+<div class="row fade-in" style="animation-delay: 0.1s;">
+    <div class="col-md-10 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4 p-md-5">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.source_account|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.destination_account|as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            {{ form.amount|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            {{ form.date|as_crispy_field }}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        {{ form.reference|as_crispy_field }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.description|as_crispy_field }}
+                    </div>
+                    
+                    <div class="alert alert-info border-0 shadow-sm mt-3 bg-info bg-opacity-10 d-flex align-items-start rounded-3">
+                        <i class="fa-solid fa-circle-info fs-5 mt-1 me-3 text-info"></i>
+                        <div>
+                            <h6 class="fw-bold mb-1 text-info">Internal Transfer Notice</h6>
+                            <p class="mb-0 small text-dark opacity-75">Transfers between internal accounts do not affect the net balance of your organization. They are recorded automatically as two linked transactions.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary btn-lg rounded-3 px-5">
+                            <i class="fa-solid fa-money-bill-transfer me-2"></i> Execute Transfer
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

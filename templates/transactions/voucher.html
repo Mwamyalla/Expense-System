@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Transaction Voucher #{{ object.reference }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    @media print {
+        body, #content { background: #fff !important; }
+        #sidebar, .navbar, .btn, .fade-in { display: none !important; }
+        .wrapper { display: block !important; }
+        .card { border: none !important; box-shadow: none !important; }
+        .voucher-header { border-bottom: 2px solid #000 !important; }
+        @page { margin: 1cm; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-1">Transaction Voucher</h2>
+        <p class="text-muted mb-0">Reference: {{ object.reference }}</p>
+    </div>
+    <div>
+        <button onclick="window.print()" class="btn btn-primary rounded-3 me-2">
+            <i class="fa-solid fa-print me-1"></i> Print
+        </button>
+        <a href="{% url 'transactions:transaction_list' %}" class="btn btn-outline-secondary rounded-3">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center fade-in" style="animation-delay: 0.1s;">
+    <div class="col-lg-10">
+        <div class="card border border-2 rounded-4">
+            <div class="card-body p-5">
+                
+                <!-- Voucher Header -->
+                <div class="d-flex justify-content-between mb-5 voucher-header pb-4 border-bottom">
+                    <div>
+                        <h2 class="fw-bold fs-1 mb-0">{{ object.company.name|default:"FinSys Platform" }}</h2>
+                        <p class="text-muted mb-0">{{ object.branch.name|default:"Head Office" }}</p>
+                    </div>
+                    <div class="text-end">
+                        <h3 class="fw-bold text-uppercase text-muted fs-4">{{ object.get_transaction_type_display }} Voucher</h3>
+                        <p class="mb-0"><strong>Validation:</strong> {{ object.date|date:"F d, Y" }}</p>
+                        <p class="mb-0"><strong>Ref:</strong> {{ object.reference }}</p>
+                        <span class="badge bg-{{ object.get_status_color }} text-uppercase mt-2">{{ object.get_status_display }}</span>
+                    </div>
+                </div>
+
+                <!-- Voucher Body -->
+                <div class="mb-5">
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <p class="text-muted text-uppercase small fw-bold mb-1">Account</p>
+                            <h5 class="fw-bold">{{ object.account.name|default:"-" }}</h5>
+                        </div>
+                        <div class="col-sm-6 text-end">
+                            <p class="text-muted text-uppercase small fw-bold mb-1">Category</p>
+                            <h5 class="fw-bold">{{ object.category.name|default:"-" }}</h5>
+                        </div>
+                    </div>
+                    
+                    <div class="p-4 bg-light rounded-4 mb-4">
+                        <p class="text-muted text-uppercase small fw-bold mb-2">Description / Narration</p>
+                        <p class="fw-medium mb-0 fs-5">{{ object.description }}</p>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center bg-dark text-white p-4 rounded-4">
+                        <h4 class="mb-0 text-white-50 text-uppercase fw-bold">Total Amount</h4>
+                        <h2 class="mb-0 fw-bold">${{ object.amount|floatformat:2|intcomma }}</h2>
+                    </div>
+                </div>
+
+                <!-- Signatures -->
+                <div class="row mt-5 pt-4 border-top">
+                    <div class="col-4 text-center">
+                        <p class="mb-5 pb-3 border-bottom d-inline-block px-4">_______________________</p>
+                        <p class="fw-bold mb-0">Prepared By</p>
+                        <p class="small text-muted mb-0">{{ object.created_by.get_full_name|default:object.created_by.username }}</p>
+                    </div>
+                    <div class="col-4 text-center">
+                        <p class="mb-5 pb-3 border-bottom d-inline-block px-4">_______________________</p>
+                        <p class="fw-bold mb-0">Approved By</p>
+                        <p class="small text-muted mb-0">{{ object.approved_by.get_full_name|default:"-" }}</p>
+                    </div>
+                    <div class="col-4 text-center">
+                        <p class="mb-5 pb-3 border-bottom d-inline-block px-4">_______________________</p>
+                        <p class="fw-bold mb-0">Received/Paid By</p>
+                        <p class="small text-muted mb-0">Sign & Date</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

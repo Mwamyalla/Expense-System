@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Retire Petty Cash{% endblock %}
+{% block content %}
+<div class="card border-0 shadow-sm rounded-4 mt-5 mx-auto" style="max-width: 600px;">
+    <div class="card-body p-5">
+        <h3 class="fw-bold mb-4">Retire Petty Cash #{{ request.pk }}</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="mt-4 text-end">
+                <button type="submit" class="btn btn-success">Submit Retirement</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

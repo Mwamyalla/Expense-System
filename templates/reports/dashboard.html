@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load humanize %}
+
+{% block title %}Reports Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 fade-in">
+    <div>
+        <h2 class="h3 mb-1">Financial Reports</h2>
+        <p class="text-muted mb-0">Analytics, statements, and financial summaries.</p>
+    </div>
+</div>
+
+<div class="row g-4 fade-in" style="animation-delay: 0.1s;">
+    <!-- Reporting Modules -->
+    
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 text-center">
+                <div class="icon-square bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                    <i class="fa-solid fa-chart-line fs-3"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Income & Expense Summary</h5>
+                <p class="text-muted small mb-4">A high-level overview of total inflows against total outflows grouped by categories and periods.</p>
+                <div class="d-grid">
+                    <a href="#" class="btn btn-outline-primary rounded-3">Generate Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 text-center">
+                <div class="icon-square bg-success bg-opacity-10 text-success rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                    <i class="fa-solid fa-money-bill-transfer fs-3"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Cash Flow Statement</h5>
+                <p class="text-muted small mb-4">Detailed breakdown of organizational liquidity, tracking money movement across operating accounts.</p>
+                <div class="d-grid">
+                    <a href="#" class="btn btn-outline-success rounded-3">Generate Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 text-center">
+                <div class="icon-square bg-warning bg-opacity-10 text-warning rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                    <i class="fa-solid fa-scale-balanced fs-3"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Budget Variance</h5>
+                <p class="text-muted small mb-4">Analyze budget allocations against actual expenditures to keep projects and departments on track.</p>
+                <div class="d-grid">
+                    <a href="{% url 'budgets:budget_list' %}" class="btn btn-outline-warning rounded-3 text-dark">View Budgets</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 text-center">
+                <div class="icon-square bg-info bg-opacity-10 text-info rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                    <i class="fa-solid fa-file-invoice fs-3"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Account Statements</h5>
+                <p class="text-muted small mb-4">Export individual ledger transactions for specific bank, cash, or mobile money accounts.</p>
+                <div class="d-grid">
+                    <a href="{% url 'accounts:account_list' %}" class="btn btn-outline-info text-dark rounded-3">Go to Accounts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-body p-4 text-center">
+                <div class="icon-square bg-danger bg-opacity-10 text-danger rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 64px; height: 64px;">
+                    <i class="fa-solid fa-clock-rotate-left fs-3"></i>
+                </div>
+                <h5 class="fw-bold mb-2">Aging Summary</h5>
+                <p class="text-muted small mb-4">Review overdue amounts for Accounts Receivable and Accounts Payable to manage credit risk.</p>
+                <div class="d-grid">
+                    <div class="btn-group w-100" role="group">
+                        <a href="{% url 'receivables:receivable_list' %}" class="btn btn-outline-danger">Receivables</a>
+                        <a href="{% url 'payables:payable_list' %}" class="btn btn-outline-danger">Payables</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm rounded-4 h-100 bg-dark text-white">
+            <div class="card-body p-4 text-center d-flex flex-column justify-content-center">
+                <i class="fa-solid fa-lock fa-2x mb-3 text-white-50"></i>
+                <h5 class="fw-bold mb-2">Audit Trails</h5>
+                <p class="text-white-50 small mb-4">Secure, immutable logs of all system operations, available to compliance officers and administrators.</p>
+                <div class="d-grid mt-auto">
+                    <a href="{% url 'audits:audit_list' %}" class="btn btn-light rounded-3 fw-bold">View Audit Logs</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
